@@ -1,12 +1,28 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { ActivityIndicator, Button, Platform, StyleSheet } from 'react-native';
 
 import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { useDeviceInfo } from '@/hooks/useDeviceInfo';
+import { sendEvent } from '@/lib/analytics';
+import { useEffect } from 'react';
 
 export default function HomeScreen() {
+  const info = useDeviceInfo(); // <-- Use your hook here
+
+  useEffect(() => {
+    sendEvent({
+      name: 'App_Opened',
+      payload: { platform: Platform.OS },
+    });
+    sendEvent({
+      name: 'screen_view',
+      payload: { screen: 'HomeScreen' },
+    });
+  }, []);
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -20,6 +36,7 @@ export default function HomeScreen() {
         <ThemedText type="title">Welcome!</ThemedText>
         <HelloWave />
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 1: Try it</ThemedText>
         <ThemedText>
@@ -35,12 +52,14 @@ export default function HomeScreen() {
           to open developer tools.
         </ThemedText>
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 2: Explore</ThemedText>
         <ThemedText>
           {`Tap the Explore tab to learn more about what's included in this starter app.`}
         </ThemedText>
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
         <ThemedText>
@@ -50,6 +69,33 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
+      </ThemedView>
+
+      {/* 🔽 Device Info Section */}
+      <ThemedView style={styles.stepContainer}>
+        <ThemedText type="subtitle">📱 Device Info Here</ThemedText>
+        {!info ? (
+          <>
+            <ActivityIndicator size="small" />
+            <ThemedText>Loading device data...</ThemedText>
+          </>
+        ) : (
+          <>
+            <ThemedText>Model: <ThemedText type="defaultSemiBold">{info.modelName}</ThemedText></ThemedText>
+            <ThemedText>OS: <ThemedText type="defaultSemiBold">{info.os} {info.osVersion}</ThemedText></ThemedText>
+            <ThemedText>Battery: <ThemedText type="defaultSemiBold">{info.batteryLevel != null ? `${(info.batteryLevel * 100).toFixed(0)}%` : 'N/A'}</ThemedText></ThemedText>
+            <Button title="Track" onPress={() => sendEvent({
+              name: 'button_click',
+              payload: { button: 'Track' }
+            })} />
+            {info.location && (
+              <>
+                <ThemedText>Latitude: <ThemedText type="defaultSemiBold">{info.location.latitude}</ThemedText></ThemedText>
+                <ThemedText>Longitude: <ThemedText type="defaultSemiBold">{info.location.longitude}</ThemedText></ThemedText>
+              </>
+            )}
+          </>
+        )}
       </ThemedView>
     </ParallaxScrollView>
   );

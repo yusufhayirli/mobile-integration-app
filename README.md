@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+# 📱 Mobile Device Info & Analytics Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A full-stack demo project built with **React Native (Expo)** for mobile device information tracking and event analytics, combined with a **Node.js (Express)** backend.  
+Perfect for demonstrating API integration, analytics tracking, and device data collection in a cross-platform mobile app.
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 Features
 
-   ```bash
-   npm install
-   ```
+### **Frontend (React Native + Expo)**
+- 📲 Collects device information using Expo APIs (`expo-device`, `expo-battery`, `expo-location`, etc.)
+- 🎯 Sends analytics events (screen views, button clicks, app opens) to backend
+- 🌐 Reads API URL from `.env` via `expo-constants`
+- ⚡ Auto-refresh analytics page every 3 seconds
+- 📱 Works on Android, iOS, and Web via Expo
 
-2. Start the app
+### **Backend (Node.js + Express)**
+- 📡 REST API endpoints for:
+  - Device info (`/device`)
+  - Analytics events (`/analytics`)
+  - Analytics dashboard (`/analytics-view`)
+- 📋 Stores incoming events in memory (demo purposes)
+- 🌍 CORS-enabled for mobile app access
+- 🖥 Simple HTML page to visualize analytics in real-time
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🗂 Project Structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+mobile-device-info/
+ ├── app/                # Expo Router screens
+ ├── assets/             # Images, fonts, icons
+ ├── components/         # Reusable UI components
+ ├── constants/          # App-wide constants (colors, configs)
+ ├── hooks/              # Custom React hooks
+ ├── lib/                # Utility modules (analytics, API calls)
+ ├── mobile-device-backend/ # Express backend
+ ├── scripts/            # Project helper scripts
+ ├── .env                # Environment variables
+ ├── app.config.ts       # Expo config with extra values
+ ├── package.json        # Dependencies & scripts
+ └── tsconfig.json       # TypeScript config
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## ⚙️ Installation & Setup
 
-When you're ready, run:
+### 1️⃣ Clone Repository
+git clone https://github.com/yourusername/mobile-device-info.git
+cd mobile-device-info
 
-```bash
-npm run reset-project
-```
+### 2️⃣ Install Dependencies
+# Frontend
+npm install
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+# Backend
+cd mobile-device-backend
+npm install
 
-## Learn more
+### 3️⃣ Configure Environment Variables
+Create a `.env` file in the root:
+API_URL=http://<YOUR_LOCAL_IP>:3001
 
-To learn more about developing your project with Expo, look at the following resources:
+💡 Use your **local network IP** so the mobile device can connect to your PC.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 4️⃣ Start Backend
+cd mobile-device-backend
+node index.js
 
-## Join the community
+Server runs at: http://localhost:3001
 
-Join our community of developers creating universal apps.
+### 5️⃣ Start Frontend
+npm start
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Scan the QR code with **Expo Go** on your device.
+
+---
+
+## 📊 Viewing Analytics
+
+1. Start backend
+2. Open: http://localhost:3001/analytics-view
+3. Perform actions in the mobile app
+4. Watch analytics events update every 3 seconds
+
+---
+
+## 🛠 Tech Stack
+
+**Frontend**
+- React Native (Expo)
+- TypeScript
+- Expo APIs (Device, Battery, Location, etc.)
+- Expo Router
+
+**Backend**
+- Node.js
+- Express.js
+- CORS
+- Body-parser
+
+---
+
+## 📝 Notes
+- Data is stored **in memory** for demo purposes. In production, connect to a database (e.g., MongoDB, PostgreSQL).
+- Backend and mobile device must be on the **same network** for API calls to work.
+- This setup is **interview/demo-ready**.
+
+---
+
+## 📄 License
+This project is open source and available under the MIT License.
